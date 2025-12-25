@@ -74,3 +74,4 @@ dmypy.json
 docker_manager.db
 data/
 uploads/
+.venv

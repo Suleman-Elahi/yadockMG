@@ -14,7 +14,7 @@ A minimal, efficient web-based Docker management tool built with FastAPI, HTMX, 
 ## Tech Stack
 
 - **Backend**: FastAPI (Python)
-- **Frontend**: HTMX + Tailwind CSS
+- **Frontend**: HTMX + Tailwind CSS CDN
 - **Database**: SQLite with SQLAlchemy
 - **Docker Integration**: Docker SDK for Python
 - **Notifications**: Apprise
