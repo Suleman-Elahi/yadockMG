@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Networks - Docker Management UI{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+    <div class="px-4 py-6 sm:px-0">
+        <div class="mb-6 flex justify-between items-center">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">Docker Networks</h1>
+                <p class="mt-2 text-sm text-gray-600">Manage your Docker networks</p>
+            </div>
+            <div class="flex space-x-2">
+                <button 
+                    hx-post="/api/networks/prune" 
+                    hx-confirm="Are you sure you want to remove all unused networks?"
+                    hx-target="#prune-result"
+                    class="bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded text-sm transition-colors">
+                    Prune Unused
+                </button>
+            </div>
+        </div>
+
+        {% if error %}
+            <div class="mb-6">
+                {% include "components/error_message.html" %}
+            </div>
+        {% endif %}
+
+        <div id="prune-result" class="mb-4"></div>
+
+        <!-- Networks Table -->
+        <div class="bg-white rounded-lg shadow overflow-hidden">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <h3 class="text-lg font-semibold text-gray-700">Networks ({{ networks|length }})</h3>
+            </div>
+            
+            {% if networks %}
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Driver</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Scope</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Containers</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Created</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="networks-list" 
+                               hx-get="/api/networks/list" 
+                               hx-trigger="every 30s"
+                               hx-swap="innerHTML"
+                               class="bg-white divide-y divide-gray-200">
+                            {% for network in networks %}
+                                {% include "components/network_row.html" %}
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="text-center py-12">
+                    <div class="text-gray-400 text-lg mb-2">🌐</div>
+                    <h3 class="text-lg font-medium text-gray-900 mb-2">No networks found</h3>
+                    <p class="text-gray-500">No Docker networks are currently available.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

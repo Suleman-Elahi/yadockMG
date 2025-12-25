@@ -1,0 +1,4 @@
+# file: /home/ilfs/Public/event_monitor.py
+# hypothesis_version: 6.148.8
+
+['0', 'Action', 'Actor', 'Attributes', 'DockerEvent', 'DockerEventMonitor', 'ID', 'SIGTERM', 'Type', 'action', 'actor_attributes', 'actor_id', 'actor_name', 'client', 'container.create', 'container.destroy', 'container.die', 'container.kill', 'container.oom', 'container.restart', 'container.start', 'container.stop', 'create', 'created', 'delete', 'destroy', 'die', 'event_type', 'exitCode', 'exited', 'image', 'image.delete', 'image.pull', 'is_running', 'kill', 'killed', 'known_containers', 'local', 'mock_mode', 'name', 'oom', 'pause', 'pull', 'registered_handlers', 'restart', 'running', 'scope', 'signal', 'start', 'stop', 'stopped', 'thread_alive', 'time', 'timestamp', 'unknown', 'unpause']

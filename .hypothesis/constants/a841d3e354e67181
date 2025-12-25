@@ -1,0 +1,4 @@
+# file: /home/ilfs/Public/auth.py
+# hypothesis_version: 6.148.8
+
+[302, 401, 403, 500, 900, 86400, ',', '/auth/', '/auth/callback', '/auth/google', '/auth/magic-link', '/auth/verify', '/docs', '/health', '/login', '/openapi.json', '/redoc', '/static', '/static/', '587', '@', 'ALLOWED_EMAILS', 'BASE_URL', 'Email not authorized', 'FROM_EMAIL', 'From', 'GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'Google login failed', 'HX-Redirect', 'HX-Request', 'Invalid magic link', 'Invalid token data', 'Request not found', 'SECRET_KEY', 'SMTP_HOST', 'SMTP_PASSWORD', 'SMTP_PORT', 'SMTP_USER', 'Subject', 'To', 'alternative', 'current_user', 'email', 'email_verified', 'google', 'google_callback', 'google_id', 'html', 'http', 'id_token', 'lax', 'name', 'openid email profile', 'path', 'picture', 'plain', 'scope', 'session_id', 'smtp.gmail.com', 'sub', 'timestamp', 'true', 'type', 'user-agent', 'userinfo']

@@ -1,0 +1,51 @@
+<tr class="container-row">
+    <td class="px-6 py-4 whitespace-nowrap">
+        <div class="text-sm font-medium text-gray-900">{{ network.name }}</div>
+        {% if network.labels %}
+            <div class="text-xs text-gray-500">
+                {% for key, value in network.labels.items() %}
+                    <span class="inline-block bg-gray-100 rounded px-2 py-1 mr-1">{{ key }}={{ value }}</span>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </td>
+    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+        {{ network.driver }}
+    </td>
+    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+        {{ network.scope }}
+    </td>
+    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+        {% if network.containers %}
+            <div class="flex flex-wrap gap-1">
+                {% for container in network.containers[:3] %}
+                    <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                        {{ container[:12] }}
+                    </span>
+                {% endfor %}
+                {% if network.containers|length > 3 %}
+                    <span class="text-xs text-gray-500">+{{ network.containers|length - 3 }} more</span>
+                {% endif %}
+            </div>
+        {% else %}
+            <span class="text-gray-400">None</span>
+        {% endif %}
+    </td>
+    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+        {{ network.created.strftime('%Y-%m-%d %H:%M') if network.created else 'Unknown' }}
+    </td>
+    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+        {% if network.name not in ['bridge', 'host', 'none'] %}
+            <button 
+                hx-delete="/api/networks/{{ network.id }}"
+                hx-confirm="Are you sure you want to delete this network?"
+                hx-target="closest tr"
+                hx-swap="outerHTML"
+                class="text-red-600 hover:text-red-900 transition-colors">
+                Delete
+            </button>
+        {% else %}
+            <span class="text-gray-400">System</span>
+        {% endif %}
+    </td>
+</tr>

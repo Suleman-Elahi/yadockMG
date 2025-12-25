@@ -1,0 +1,4 @@
+# file: /home/ilfs/Public/notification_manager.py
+# hypothesis_version: 6.148.8
+
+['Discord', 'Email (SMTP)', 'Gotify', 'Microsoft Teams', 'Ntfy', 'Pushover', 'Slack', 'Telegram', 'container_failed', 'container_restarted', 'container_started', 'container_stopped', 'description', 'discord', 'discord://', 'email', 'emergency', 'error', 'gotify', 'gotify://', 'health_check_failed', 'high', 'json://', 'low', 'mailto://', 'msteams', 'msteams://', 'name', 'new_container', 'normal', 'notification_type', 'ntfy', 'ntfy://', 'ntfy://topic', 'pover://', 'pover://user@token', 'priority', 'pushover', 'service_type', 'slack', 'slack://', 'success', 'system_alert', 'telegram', 'tgram://', 'timestamp', 'url_format', 'webhook://']

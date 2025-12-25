@@ -1,0 +1,50 @@
+<div class="bg-yellow-50 border border-yellow-200 rounded-md p-4 mt-4">
+    <div class="flex">
+        <div class="flex-shrink-0">
+            <svg class="h-5 w-5 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+            </svg>
+        </div>
+        <div class="ml-3">
+            <h3 class="text-sm font-medium text-yellow-800">Troubleshooting Tips</h3>
+            <div class="mt-2 text-sm text-yellow-700">
+                {% if error_type == "docker" %}
+                <ul class="list-disc list-inside space-y-1">
+                    <li>Ensure Docker Desktop is running</li>
+                    <li>Check if your user has Docker permissions</li>
+                    <li>Try restarting the Docker service</li>
+                    <li>Verify Docker daemon is accessible</li>
+                </ul>
+                {% elif error_type == "auth" %}
+                <ul class="list-disc list-inside space-y-1">
+                    <li>Clear your browser cookies and try again</li>
+                    <li>Check if your email is in the allowed list</li>
+                    <li>Verify your email configuration</li>
+                    <li>Try using a different browser</li>
+                </ul>
+                {% elif error_type == "notification" %}
+                <ul class="list-disc list-inside space-y-1">
+                    <li>Verify your notification service URL format</li>
+                    <li>Check if the service is accessible</li>
+                    <li>Test with a simple notification first</li>
+                    <li>Review service-specific documentation</li>
+                </ul>
+                {% else %}
+                <ul class="list-disc list-inside space-y-1">
+                    <li>Refresh the page and try again</li>
+                    <li>Check your network connection</li>
+                    <li>Clear browser cache if issues persist</li>
+                    <li>Contact support if the problem continues</li>
+                </ul>
+                {% endif %}
+            </div>
+            <div class="mt-3">
+                <button type="button" 
+                        onclick="location.reload()"
+                        class="bg-yellow-100 hover:bg-yellow-200 text-yellow-800 px-3 py-1 rounded text-sm font-medium">
+                    Retry
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

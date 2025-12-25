@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Images - Docker Management UI{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+    <div class="px-4 py-6 sm:px-0">
+        <div class="mb-6 flex justify-between items-center">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">Docker Images</h1>
+                <p class="mt-2 text-sm text-gray-600">Manage your Docker images</p>
+            </div>
+            <div class="flex space-x-2">
+                <button 
+                    hx-post="/api/images/prune" 
+                    hx-confirm="Are you sure you want to remove all unused images?"
+                    hx-target="#prune-result"
+                    class="bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded text-sm transition-colors">
+                    Prune Unused
+                </button>
+            </div>
+        </div>
+
+        {% if error %}
+            <div class="mb-6">
+                {% include "components/error_message.html" %}
+            </div>
+        {% endif %}
+
+        <div id="prune-result" class="mb-4"></div>
+
+        <!-- Images Table -->
+        <div class="bg-white rounded-lg shadow overflow-hidden">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <h3 class="text-lg font-semibold text-gray-700">Images ({{ images|length }})</h3>
+            </div>
+            
+            {% if images %}
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Repository</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tag</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Size</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Created</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="images-list" 
+                               hx-get="/api/images/list" 
+                               hx-trigger="every 30s"
+                               hx-swap="innerHTML"
+                               class="bg-white divide-y divide-gray-200">
+                            {% for image in images %}
+                                {% include "components/image_row.html" %}
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="text-center py-12">
+                    <div class="text-gray-400 text-lg mb-2">📦</div>
+                    <h3 class="text-lg font-medium text-gray-900 mb-2">No images found</h3>
+                    <p class="text-gray-500">No Docker images are currently available.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

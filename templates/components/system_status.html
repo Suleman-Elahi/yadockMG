@@ -1,0 +1,47 @@
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <!-- Docker Status -->
+    <div class="bg-gray-50 p-4 rounded-lg text-center">
+        <div class="flex items-center justify-center mb-2">
+            {% if status.docker_available %}
+                <div class="w-3 h-3 bg-green-400 rounded-full mr-2"></div>
+                <span class="text-sm font-medium text-green-700">Docker Available</span>
+            {% else %}
+                <div class="w-3 h-3 bg-yellow-400 rounded-full mr-2"></div>
+                <span class="text-sm font-medium text-yellow-700">Mock Mode</span>
+            {% endif %}
+        </div>
+        <div class="text-xs text-gray-600">
+            {% if status.docker_available %}
+                Connected to Docker daemon
+            {% else %}
+                Running in development mode
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Notification Status -->
+    <div class="bg-gray-50 p-4 rounded-lg text-center">
+        <div class="text-lg font-bold text-blue-600">{{ status.notification_configs }}</div>
+        <div class="text-sm text-gray-600">Active Notifications</div>
+        <div class="text-xs text-gray-500 mt-1">
+            {% if status.notification_configs > 0 %}
+                Configured and ready
+            {% else %}
+                No services configured
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Container Status -->
+    <div class="bg-gray-50 p-4 rounded-lg text-center">
+        <div class="text-lg font-bold text-purple-600">{{ status.running_containers }}/{{ status.total_containers }}</div>
+        <div class="text-sm text-gray-600">Running Containers</div>
+        <div class="text-xs text-gray-500 mt-1">
+            {% if status.running_containers > 0 %}
+                {{ status.running_containers }} active
+            {% else %}
+                No containers running
+            {% endif %}
+        </div>
+    </div>
+</div>

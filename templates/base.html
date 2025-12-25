@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Docker Management UI{% endblock %}</title>
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- HTMX -->
+    <script src="https://unpkg.com/htmx.org@1.9.8"></script>
+    
+    <!-- Custom styles for Hacker News aesthetic -->
+    <style>
+        body {
+            font-family: Verdana, Geneva, sans-serif;
+            font-size: 10pt;
+            background-color: #f6f6ef;
+        }
+        .sidebar {
+            background-color: #ff6600;
+        }
+        .container-row:hover {
+            background-color: #ffffcc;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div class="flex h-screen">
+        <!-- Fixed Sidebar -->
+        <div class="sidebar w-48 bg-orange-500 text-white p-4 fixed h-full">
+            <h1 class="text-lg font-bold mb-6">Docker Manager</h1>
+            
+            {% if user %}
+            <div class="mb-4 pb-4 border-b border-orange-400">
+                <p class="text-sm">Welcome,</p>
+                <p class="font-semibold">{{ user.email }}</p>
+                {% if user.is_admin %}
+                <span class="text-xs bg-orange-700 px-2 py-1 rounded">Admin</span>
+                {% endif %}
+            </div>
+            {% endif %}
+            
+            <nav class="space-y-2">
+                <a href="/" class="block py-2 px-3 rounded hover:bg-orange-600 transition-colors">
+                    Dashboard
+                </a>
+                <a href="/containers" class="block py-2 px-3 rounded hover:bg-orange-600 transition-colors">
+                    Containers
+                </a>
+                <a href="/images" class="block py-2 px-3 rounded hover:bg-orange-600 transition-colors">
+                    Images
+                </a>
+                <a href="/volumes" class="block py-2 px-3 rounded hover:bg-orange-600 transition-colors">
+                    Volumes
+                </a>
+                <a href="/networks" class="block py-2 px-3 rounded hover:bg-orange-600 transition-colors">
+                    Networks
+                </a>
+                <a href="/settings" class="block py-2 px-3 rounded hover:bg-orange-600 transition-colors">
+                    Settings
+                </a>
+                {% if user %}
+                <form method="post" action="/auth/logout" class="mt-4">
+                    <button type="submit" class="block w-full text-left py-2 px-3 rounded hover:bg-orange-600 transition-colors">
+                        Logout
+                    </button>
+                </form>
+                {% else %}
+                <a href="/login" class="block py-2 px-3 rounded hover:bg-orange-600 transition-colors">
+                    Login
+                </a>
+                {% endif %}
+            </nav>
+        </div>
+        
+        <!-- Main Content Area -->
+        <div class="flex-1 ml-48 p-6">
+            <main>
+                {% block content %}
+                {% endblock %}
+            </main>
+        </div>
+    </div>
+    
+    <!-- HTMX Configuration -->
+    <script>
+        // Configure HTMX
+        htmx.config.globalViewTransitions = true;
+        
+        // Add loading indicators
+        document.body.addEventListener('htmx:beforeRequest', function(evt) {
+            evt.target.classList.add('opacity-50');
+        });
+        
+        document.body.addEventListener('htmx:afterRequest', function(evt) {
+            evt.target.classList.remove('opacity-50');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<tr id="container-{{ container.id }}" class="border-b border-gray-200 hover:bg-gray-50">
+    <td class="px-6 py-4 whitespace-nowrap">
+        <div class="text-sm font-medium text-gray-900">{{ container.name }}</div>
+        <div class="text-sm text-gray-500">{{ container.id }}</div>
+    </td>
+    <td class="px-6 py-4 whitespace-nowrap">
+        <div class="text-sm text-gray-900">{{ container.image }}</div>
+    </td>
+    <td class="px-6 py-4 whitespace-nowrap">
+        {% if container.status.value == 'running' %}
+            <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">
+                Running
+            </span>
+        {% elif container.status.value == 'exited' %}
+            <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-800">
+                Stopped
+            </span>
+        {% elif container.status.value == 'paused' %}
+            <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-800">
+                Paused
+            </span>
+        {% else %}
+            <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-gray-100 text-gray-800">
+                {{ container.status.value.title() }}
+            </span>
+        {% endif %}
+    </td>
+    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+        {% if container.started %}
+            {{ format_uptime(container.started) }}
+        {% else %}
+            Not started
+        {% endif %}
+    </td>
+    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+        {% if container.ports %}
+            {% for port, bindings in container.ports.items() %}
+                {% if bindings %}
+                    <div>{{ port }} → {{ bindings[0] }}</div>
+                {% endif %}
+            {% endfor %}
+        {% else %}
+            No ports
+        {% endif %}
+    </td>
+    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+        <div class="flex space-x-2">
+            {% if container.status.value == 'running' %}
+                <button 
+                    hx-post="/api/containers/{{ container.id }}/stop"
+                    hx-target="#container-{{ container.id }}"
+                    hx-swap="outerHTML"
+                    class="text-red-600 hover:text-red-900 px-2 py-1 text-xs border border-red-300 rounded hover:bg-red-50">
+                    Stop
+                </button>
+                <button 
+                    hx-post="/api/containers/{{ container.id }}/restart"
+                    hx-target="#container-{{ container.id }}"
+                    hx-swap="outerHTML"
+                    class="text-yellow-600 hover:text-yellow-900 px-2 py-1 text-xs border border-yellow-300 rounded hover:bg-yellow-50">
+                    Restart
+                </button>
+            {% else %}
+                <button 
+                    hx-post="/api/containers/{{ container.id }}/start"
+                    hx-target="#container-{{ container.id }}"
+                    hx-swap="outerHTML"
+                    class="text-green-600 hover:text-green-900 px-2 py-1 text-xs border border-green-300 rounded hover:bg-green-50">
+                    Start
+                </button>
+            {% endif %}
+        </div>
+    </td>
+</tr>

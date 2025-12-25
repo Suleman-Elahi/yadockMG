@@ -1,0 +1,4 @@
+# file: /home/ilfs/Public/database.py
+# hypothesis_version: 6.148.8
+
+[100, 255, 500, 'ADMIN_EMAIL', 'DATABASE_URL', 'DEBUG', 'MagicLinkToken', 'NotificationConfig', 'User', 'UserSession', '__main__', 'all, delete-orphan', 'check_same_thread', 'connect', 'container_states', 'false', 'magic_link_tokens', 'notification_configs', 'sessions', 'sqlite', 'true', 'user', 'user_sessions', 'users', 'users.id']

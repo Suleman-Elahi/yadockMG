@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Docker Management UI{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+    <div class="px-4 py-6 sm:px-0">
+        <div class="mb-6">
+            <h1 class="text-3xl font-bold text-gray-900">Docker Dashboard</h1>
+            <p class="mt-2 text-sm text-gray-600">Monitor your Docker environment</p>
+        </div>
+
+        {% if error %}
+            <div class="mb-6">
+                {% include "components/error_message.html" %}
+            </div>
+        {% endif %}
+
+        <!-- System Stats Section -->
+        <div class="mb-8">
+            <h2 class="text-lg font-medium text-gray-900 mb-4">System Overview</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- System Stats -->
+                <div id="system-stats" hx-get="/api/stats" hx-trigger="every 5s">
+                    {% if stats %}
+                        {% include "components/system_stats.html" %}
+                    {% else %}
+                        <div class="bg-white p-4 rounded-lg border border-gray-200">
+                            <div class="text-center py-8">
+                                <p class="text-sm text-gray-600">Loading system stats...</p>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Event Monitoring Status -->
+                <div id="monitoring-status" hx-get="/api/monitoring/status" hx-trigger="every 10s">
+                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                        <div class="text-center py-8">
+                            <p class="text-sm text-gray-600">Loading monitoring status...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="bg-white p-6 rounded-lg shadow mb-8">
+            <h3 class="text-lg font-semibold text-gray-700 mb-4">Quick Actions</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <a href="/containers" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded text-sm transition-colors text-center">
+                    Manage Containers
+                </a>
+                <a href="/images" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded text-sm transition-colors text-center">
+                    Manage Images
+                </a>
+                <a href="/volumes" class="bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-2 rounded text-sm transition-colors text-center">
+                    Manage Volumes
+                </a>
+                <a href="/networks" class="bg-teal-500 hover:bg-teal-600 text-white px-4 py-2 rounded text-sm transition-colors text-center">
+                    Manage Networks
+                </a>
+            </div>
+            <div class="mt-4">
+                <a href="/settings" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded text-sm transition-colors">
+                    Configure Notifications
+                </a>
+            </div>
+        </div>
+
+        <!-- Container List Preview -->
+        {% if containers %}
+            <div class="bg-white rounded-lg shadow mb-8">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-semibold text-gray-700">Recent Containers</h3>
+                        <a href="/containers" class="text-sm text-blue-600 hover:text-blue-800">View all →</a>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div id="container-preview" 
+                         hx-get="/api/containers/preview" 
+                         hx-trigger="every 10s"
+                         hx-swap="innerHTML">
+                        <div class="space-y-4">
+                            {% for container in containers %}
+                                <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="flex-shrink-0">
+                                            {% if container.status.value == 'running' %}
+                                                <div class="w-3 h-3 bg-green-400 rounded-full"></div>
+                                            {% else %}
+                                                <div class="w-3 h-3 bg-red-400 rounded-full"></div>
+                                            {% endif %}
+                                        </div>
+                                        <div>
+                                            <h4 class="text-sm font-medium text-gray-900">{{ container.name }}</h4>
+                                            <p class="text-sm text-gray-500">{{ container.image }}</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-sm font-medium text-gray-900">{{ container.status.value.title() }}</p>
+                                        {% if container.started %}
+                                            <p class="text-sm text-gray-500">{{ format_uptime(container.started) }}</p>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Running Container Stats -->
+            <div class="bg-white rounded-lg shadow">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-700">Running Container Statistics</h3>
+                </div>
+                <div class="p-6">
+                    <div id="running-container-stats" 
+                         hx-get="/api/containers/running-stats" 
+                         hx-trigger="every 5s"
+                         hx-swap="innerHTML">
+                        <div class="text-center py-8">
+                            <p class="text-sm text-gray-600">Loading container statistics...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

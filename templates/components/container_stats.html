@@ -1,0 +1,50 @@
+<div class="bg-white p-4 rounded-lg border border-gray-200">
+    <h4 class="text-sm font-medium text-gray-900 mb-3">{{ stats.container_name }} Stats</h4>
+    
+    <div class="grid grid-cols-2 gap-4">
+        <!-- CPU Usage -->
+        <div class="text-center">
+            <div class="text-2xl font-bold text-blue-600">{{ "%.1f"|format(stats.cpu_percent) }}%</div>
+            <div class="text-xs text-gray-500">CPU Usage</div>
+        </div>
+        
+        <!-- Memory Usage -->
+        <div class="text-center">
+            <div class="text-2xl font-bold text-green-600">{{ "%.1f"|format(stats.memory_percent) }}%</div>
+            <div class="text-xs text-gray-500">Memory Usage</div>
+        </div>
+        
+        <!-- Memory Details -->
+        <div class="col-span-2 text-center">
+            <div class="text-sm text-gray-600">
+                {{ format_bytes(stats.memory_usage) }} / {{ format_bytes(stats.memory_limit) }}
+            </div>
+        </div>
+        
+        <!-- Network I/O -->
+        <div class="text-center">
+            <div class="text-sm font-medium text-purple-600">{{ format_bytes(stats.network_rx) }}</div>
+            <div class="text-xs text-gray-500">Network RX</div>
+        </div>
+        
+        <div class="text-center">
+            <div class="text-sm font-medium text-purple-600">{{ format_bytes(stats.network_tx) }}</div>
+            <div class="text-xs text-gray-500">Network TX</div>
+        </div>
+        
+        <!-- Block I/O -->
+        <div class="text-center">
+            <div class="text-sm font-medium text-orange-600">{{ format_bytes(stats.block_read) }}</div>
+            <div class="text-xs text-gray-500">Disk Read</div>
+        </div>
+        
+        <div class="text-center">
+            <div class="text-sm font-medium text-orange-600">{{ format_bytes(stats.block_write) }}</div>
+            <div class="text-xs text-gray-500">Disk Write</div>
+        </div>
+    </div>
+    
+    <div class="mt-3 text-xs text-gray-400 text-center">
+        Last updated: {{ stats.timestamp.strftime('%H:%M:%S') }}
+    </div>
+</div>

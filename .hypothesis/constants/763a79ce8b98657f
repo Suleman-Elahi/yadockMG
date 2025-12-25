@@ -1,0 +1,4 @@
+# file: /home/ilfs/Public/auth.py
+# hypothesis_version: 6.148.8
+
+[401, 403, 500, 900, 86400, ',', '587', '@', 'ALLOWED_EMAILS', 'BASE_URL', 'Email not authorized', 'FROM_EMAIL', 'From', 'GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'Google login failed', 'Invalid magic link', 'Invalid token data', 'SECRET_KEY', 'SMTP_HOST', 'SMTP_PASSWORD', 'SMTP_PORT', 'SMTP_USER', 'Subject', 'To', 'alternative', 'email', 'google', 'html', 'lax', 'openid email profile', 'plain', 'scope', 'session_id', 'smtp.gmail.com', 'sub', 'timestamp', 'user-agent', 'userinfo']
