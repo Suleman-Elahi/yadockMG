@@ -75,3 +75,4 @@ docker_manager.db
 data/
 uploads/
 .venv
+docker_manager.db-shm
