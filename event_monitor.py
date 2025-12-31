@@ -163,6 +163,8 @@ class DockerEventMonitor:
                 logger.error("Docker daemon is not available for event monitoring")
                 return False
             
+            logger.info("Docker daemon is available, starting event monitoring...")
+            
             # Load initial container state
             try:
                 self._load_initial_container_state()
@@ -176,11 +178,21 @@ class DockerEventMonitor:
                 daemon=True,
                 name="DockerEventMonitor"
             )
-            self.monitor_thread.start()
-            self.is_running = True
             
-            logger.info("Docker event monitoring started")
-            return True
+            # Set running flag before starting thread
+            self.is_running = True
+            self.monitor_thread.start()
+            
+            # Give thread a moment to start
+            time.sleep(0.1)
+            
+            if self.monitor_thread.is_alive():
+                logger.info("Docker event monitoring thread started successfully")
+                return True
+            else:
+                logger.error("Docker event monitoring thread failed to start")
+                self.is_running = False
+                return False
             
         except Exception as e:
             logger.error(f"Failed to start event monitoring: {e}")
